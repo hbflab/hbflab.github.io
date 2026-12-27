@@ -19,6 +19,32 @@ nav .brand{gap:9px;letter-spacing:normal}
 nav .brand svg{display:block;width:78px;height:auto;flex:none}
 nav .brand span{font:800 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.08em;color:#dfff18}
 @media(max-width:980px){nav .brand svg{width:62px}nav .brand span{font-size:15px}}
+.launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0 0}
+.launch a{display:flex;align-items:center;gap:15px;padding:20px;background:linear-gradient(115deg,#182628,#121a1c);border:1px solid #2b4042;border-radius:14px;color:#f5faf9;text-decoration:none}
+.launch a:hover,.launch a.selected{background:#163333;border-color:#3eb9aa}
+.launch svg{width:44px;height:44px;flex:none;padding:9px;background:#20403e;border-radius:12px;color:var(--t)}
+.launch a:nth-child(2) svg{color:var(--l);background:#333e23}
+.launch b{font-size:18px;display:block;line-height:1.22}
+.launch small{display:block;margin-top:5px;font-size:13px;font-weight:450;line-height:1.35}
+#studio{margin:28px auto 40px}#studio h1{font-size:clamp(32px,3vw,44px);margin-bottom:8px}#studio p{color:#c0d0d1;max-width:70ch}
+#studio h2{font-size:clamp(22px,2vw,28px);margin:10px 0 14px}
+.studioGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(285px,1fr);gap:22px;margin-top:22px;align-items:start}
+.pad{padding:24px}.studyMenu{display:grid;gap:6px;padding:12px}.studyMenu button,.answer{width:100%;text-align:left;justify-content:flex-start;line-height:1.35;padding:13px 15px;font-size:15px}
+.studyMenu button{border-color:transparent;background:transparent}.studyMenu button[aria-pressed=true],.answer[aria-pressed=true],.rightAns{border-color:#46ad9e;background:#16433e;color:#ccffed}
+.studyMenu span,.answer span{font:700 14px monospace;color:var(--t)}.studyMenu em{margin-left:auto}.answer{margin:9px 0;font-weight:550}.answer:disabled{cursor:default}.answer:disabled:not(.rightAns,.wrongAns){color:var(--dim);background:#182023}.wrongAns{border-color:#d7886c;background:#432923;color:#ffe5d4}
+.feedback{padding:14px 16px;border-left:3px solid var(--t);margin:15px 0;background:#0f2021;line-height:1.55}
+#studio .actions{margin-top:16px}#studio .actions button{white-space:normal}
+#studio .mini{margin-top:16px;pointer-events:none}#studio .tag{line-height:1.4}
+#studio .bar{height:6px;background:#344043;border-radius:8px;margin:15px 0 20px;overflow:hidden}#studio .bar div{height:100%;background:var(--l)}
+#studio .number{font-size:48px;font-weight:800;line-height:1.25;color:var(--l)}#studio .note{display:block;line-height:1.5;margin:12px 0;color:#b1c5c7;font-size:14px}
+#studio article{margin-top:16px}#studio article p{white-space:pre-wrap}#studio .row{flex-wrap:wrap}
+#studio .pad>label{display:block;margin-top:18px}#studio select{width:100%;margin-top:8px}
+#studio .row a{display:inline-block;padding:10px 0}#studio .questionBox{border-top:1px solid var(--b);padding-top:18px;margin:20px 0 0}
+#studio textarea{min-height:126px}.scoreentry{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--b);font-size:14px}
+#studio .preview{background:#0b181b;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;padding:16px;line-height:1.55;margin:12px 0}
+@media(max-width:1040px){.launch a{padding:15px;gap:10px}.launch b{font-size:16px}.launch small{font-size:12px}.launch svg{width:36px;height:36px;padding:7px}}
+@media(max-width:820px){.studioGrid{grid-template-columns:1fr}.launch{gap:9px}.launch a{flex-direction:column;text-align:center;justify-content:center;padding:14px 5px}.launch small{display:none}.pad{padding:17px}.launch b{font-size:14px}.launch svg{width:32px;height:32px}.studyMenu{grid-template-columns:1fr 1fr}.studyMenu button{font-size:13px;padding:10px 4px;gap:5px}}
+@media(max-width:500px){.launch{margin-top:12px;gap:6px}.launch b{font-size:13px}.launch a{padding:12px 2px;gap:6px}.launch a span{min-height:32px;display:grid;align-items:center}.launch small{display:none}.studyMenu{grid-template-columns:1fr}#studio .row{gap:8px}.pad{padding:15px}}
 </style>
 </head><body>
 <header><nav class="wrap"><div class="brand" aria-label="HBF LAB"><svg xmlns="http://www.w3.org/2000/svg" viewBox="60 96 330 221"><path fill="#00a19a" d="M70 106H137V131H95V282H137V307H70ZM380 106H313V131H355V282H313V307H380Z"/><path fill="white" fill-rule="evenodd" d="M111 150H141L135 194H154L157 150H184V263H154L160 219H140L137 263H111ZM192 150H242Q264 150 264 173V187Q264 202 247 206Q265 207 265 225V241Q265 263 243 263H192ZM218 174V195H238V174ZM218 219V239H238V219ZM272 150H339V174H297V194H339V219H297V263H272Z"/><path fill="#dfff18" d="M313 237H339V263H313Z"/></svg><span>LAB</span></div><button class="on" id="homeNav" onclick="viewPage(false)">Ana sayfa</button><button id="editNav" onclick="viewPage(true)">Taktik LAB</button><button onclick="cases()">Senaryolar</button><button onclick="jumpHome('archive')">Son videolar</button><button onclick="jumpHome('antithesis')">Antitez</button><button class="end outline" onclick="saved()" data-i="bookmark">Planlarım</button><button id="avatar" title="Yerel profil" aria-label="Yerel profil" class="avatar" onclick="profile()">M</button></nav></header>
@@ -30,7 +56,11 @@ nav .brand span{font:800 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;
  <div class="model" id="model" aria-hidden="true"></div><div id="matchTeams" class="meta"></div>
 </div>
 </section>
-<section id="archive"><div id="recent" class="section row"><h2>Videodan sahaya<em>.</em></h2><small>14 – 22 Aralık 2026</small></div><div id="episodes" class="episodes"></div></section>
+</div><div id="launch" class="launch">
+<a id="entry0" href="#akademi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21"/></svg><span><b>HBF Akademi</b><small>10 ders · Animasyonlu anlatım</small></span></a>
+<a id="entry1" href="#futbol-iq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12L22 2M22 2H17M22 2V7"/></svg><span><b>Futbol IQ</b><small>Günlük ve haftalık testler</small></span></a>
+<a id="entry2" href="#icerik-lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 2H16M10 2V10L4 20Q3 22 6 22H18Q21 22 20 20L14 10V2M7 15H17"/></svg><span><b>İçerik Laboratuvarı</b><small>Konunu seç, fikrini paylaş</small></span></a></div>
+<section hidden id="studio"></section><div id="homeMore"><section id="archive"><div id="recent" class="section row"><h2>Videodan sahaya<em>.</em></h2><small>14 – 22 Aralık 2026</small></div><div id="episodes" class="episodes"></div></section>
 <section id="antithesis"><div class="section row"><h2>Bir soru, iki çözüm<em>.</em></h2><small>Haftanın taktik analizi</small></div>
 <div class="compare" id="compare"></div>
 <div class="card debate"><div><div class="tag">ANTİTEZ</div><h2>Galatasaray baskısından nasıl çıkardın?</h2><p id="discussion"></p><p>Bir plan seç, tahtada oynat ve kendi çözümünü çiz.</p></div><div class="actions" id="choices"></div></div></section></div>
@@ -38,7 +68,7 @@ nav .brand span{font:800 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;
 <div class="grid"><section class="card"><div class="tools"><button data-i="move" class="active" onclick="mode(0)">Taşı</button><button data-i="pass" onclick="mode(1)">Pas</button><button data-i="run" onclick="mode(2)">Koşu</button><div class="sep"></div><button id="back" title="Geri al" aria-label="Geri al" onclick="undo()" data-i="undo"></button><button id="clear" title="Çizgileri sil" aria-label="Çizgileri sil" onclick="clearLines()" data-i="trash"></button><select class="end" id="formation" aria-label="Diziliş" onchange="changeShape()"><option>4-3-3</option><option>4-2-3-1</option><option>3-5-2</option><option>3-2-5</option></select></div>
 <svg id="pitch" viewBox="0 0 900 565" xmlns="http://www.w3.org/2000/svg" aria-label="İnteraktif futbol sahası"></svg>
 <div class="legend"><span><i class="dot"></i>Senin takımın</span><span><i class="dot blue"></i>Rakip</span><span class="end" id="opponent"></span><button class="primary end" id="play" title="Hamleleri oynat veya durdur" onclick="playMoves()">▶ Oynat</button></div><p id="tip" style="margin:0 16px 15px"></p></section>
-<aside class="card"><div class="score"><div class="tag" data-i="cup" id="tag">HAFTANIN SENARYOSU</div><div class="teams" id="teams"></div></div><div class="detail"><div id="credit"></div><h2 id="question"></h2><p id="task"></p><div class="line"></div><label for="notes">Hamlenin gerekçesi</label><textarea id="notes" placeholder="Hangi boşluğu nasıl değerlendireceksin?" maxlength="1500"></textarea><div class="actions"><button class="primary" onclick="save()" data-i="bookmark">Kaydet</button><button onclick="sharePlan()">Paylaş</button></div><button class="link wide" onclick="community()" data-i="people">İki farklı çözümü incele</button></div></aside></div>
+<aside class="card"><div class="score"><div class="tag" data-i="cup" id="tag">HAFTANIN SENARYOSU</div><div class="teams" id="teams"></div></div><div class="detail"><div id="credit"></div><h2 id="question"></h2><p id="task"></p><div class="line"></div><label for="notes">Hamlenin gerekçesi</label><textarea id="notes" placeholder="Hangi boşluğu nasıl değerlendireceksin?" maxlength="1500"></textarea><div class="actions"><button class="primary" onclick="save()" data-i="bookmark">Kaydet</button><button onclick="sharePlan()">Paylaş</button></div><button class="link wide" id="communityBtn" onclick="community()" data-i="people">İki farklı çözümü incele</button></div></aside></div>
 </section><footer>HBF LAB · Bağımsız konsept çalışması. Senaryolar kurgusaldır. Kayıtlar bu tarayıcıda tutulur.</footer></main><dialog id="modal"><div class="row"><h2 id="titleText"></h2><button class="end" aria-label="Kapat" onclick="modal.close()">✕</button></div><div id="entries"></div></dialog><div id="toast" hidden role="status"></div>
 <script>
 const original="<!doctype html>"+document.documentElement.outerHTML;
@@ -61,10 +91,10 @@ function arrow([m,x,y,a,b],p){let l=Math.hypot(a-x,b-y),near=(x,y)=>p.some(([u,v
 function draw(s){return s.lines.map(l=>arrow(l,s.p)).join('')+s.p.map(([x,y],k)=>`<g transform="translate(${x} ${y})" style="cursor:grab"><circle cy="3" r="${k===22?12:21}" fill="#10273655"/>${k===22?'<circle r="11" fill="white"/><path fill="#192235" d="M0-5l5 4-2 6h-6l-2-6ZM-4-10h8L0-8ZM-10-5l2 5-3 2M10-5L8 0l3 2M-8 7l5 1v3M8 7l-5 1v3"/>':`<circle r="20" fill="${k<11?'#e5ff43':'#152434'}" stroke="${k<11?'#f3ffa4':'#d2f6f3'}" stroke-width="2"/><text y="6.5" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="${k<11?'#19212d':'white'}">${[1,3,4,5,2,6,8,10,11,9,7][k%11]}</text>`}</g>`).join('')}
 pitch.innerHTML=field+'<g id="pieces"></g>';function render(){if(animation)stopPlayback();$('pieces').innerHTML=draw(state);formation.value=state.f;syncBoardControls()}
 function mode(i){if(animation)stopPlayback();tool=i;syncBoardControls();document.querySelectorAll('.tools button').forEach((b,j)=>b.classList.toggle('active',i===j))}
-function load(s,n=''){state=copy(s);current=s.i;notes.value=n;historyStack=[];info();render();mode(0);clean=snapshot();modal.close()}
+function load(s,n=''){state=copy(s);current=s.i;notes.value=n;historyStack=[];info();if($("communityBtn").lastChild)$("communityBtn").lastChild.textContent=Number.isInteger(s.lesson)?"Akademi dersine dön":"İki farklı çözümü incele";lessonInfo();render();mode(0);clean=snapshot();modal.close()}
 function remember(s=state){historyStack.push(copy(s));if(historyStack.length>50)historyStack.shift()}
 function undo(){if(historyStack.length){state=historyStack.pop();render()}else say('Geri alınacak işlem yok.')}
-function resetBoard(){remember();state=current===3?pressPlan(state.pressIndex):init(current);render();mode(0)}
+function resetBoard(){remember();state=Number.isInteger(state.lesson)?lessonPlan(state.lesson):current===3?pressPlan(state.pressIndex):init(current);render();mode(0)}
 function clearLines(){remember();state.lines=[];render()}
 function changeShape(){remember();state.f=formation.value;state.p.splice(0,11,...copy(shapes[state.f]));state.lines=[];render()}
 function point(e){let {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(pitch.getScreenCTM().inverse());return [Math.max(21,Math.min(879,x)),Math.max(24,Math.min(541,y))]}
@@ -101,22 +131,22 @@ function syncBoardControls(){
  $('tip').textContent=['Taşı · İki takımın oyuncularını ve topu sürükleyebilirsin.','Pas · Pası verecek oyuncudan hedefe kadar sürükle.','Koşu · Oyuncuyu seçip koşacağı noktaya doğru sürükle.'][tool];
  $('credit').textContent=credit;$('credit').hidden=!credit;
 }
-function stopPlayback(){if(animation)cancelAnimationFrame(animation);animation=0;$('play').innerHTML='▶ &nbsp; Oynat';$('pieces').innerHTML=draw(state)}
-function playMoves(){
+function stopPlayback(){if(practiceSession){cancelAnimationFrame(animation);animation=0;practiceSession=false;$('demoPlay').textContent="▶ Örneği oynat";$('demoPieces').innerHTML=draw(lessonPlan(lessonNo));return}if(animation)cancelAnimationFrame(animation);animation=0;$('play').innerHTML='▶ &nbsp; Oynat';$('pieces').innerHTML=draw(state)}
+function playMoves(isLesson=false){
  if(animation){stopPlayback();return}
- if(!state.lines.length)return;
- let s=copy(state),index=0,at,from,k;
+ if(!isLesson&&!state.lines.length)return;practiceSession=isLesson;
+ let s=isLesson?lessonPlan(lessonNo):copy(state),index=0,at,from,k;
  function next(){
   if(index>=s.lines.length){animation=requestAnimationFrame(end);return}
   const [m,x,y,a,b]=s.lines[index];let distance=Infinity;
   k=22;
   if(m===2)s.p.slice(0,22).forEach(([u,v],j)=>{let d=Math.hypot(u-x,v-y);if(d<distance){distance=d;k=j}});
   from=m===1?[x,y]:s.p[k];at=performance.now();
-  $('play').textContent='■  '+(index+1)+' / '+s.lines.length;
+  $(isLesson?'demoPlay':'play').textContent='■  '+(index+1)+' / '+s.lines.length;
   function step(t){
    let z=Math.max(0,Math.min(1,(t-at)/(m===1?820:1100))),f=m===1?z:z*z*(3-2*z);
    s.p[k]=[from[0]+(a-from[0])*f,from[1]+(b-from[1])*f];
-   $('pieces').innerHTML=arrow(s.lines[index],s.p)+draw({...s,lines:[]});
+   $(isLesson?'demoPieces':'pieces').innerHTML=arrow(s.lines[index],s.p)+draw({...s,lines:[]});
    if(z<1)animation=requestAnimationFrame(step);else{index++;at=t;next()}
   }
   animation=requestAnimationFrame(step)
@@ -132,12 +162,12 @@ function switchTo(s,n='',by=''){
 let svgCount=0;
 function miniature(s){return '<svg class="mini" viewBox="0 0 900 565">'+uniqueSvg(field.replace(/<rect [^>]*filter="url[(]#grain[)]"[^>]*[/]>/,''),'mini'+(++svgCount))+draw(s)+'</svg>'}
 function cases(){show('Maç senaryoları',scenarios.slice(0,3).map(([m,s,f,q,t],i)=>`<article><small>${i===week?'HAFTANIN SORUSU · ':''}${m}′ · ${s} · Rakip ${f}</small><h3>${q}</h3><p>${t}</p><div class="actions"><button onclick="switchTo(init(${i}))">Senaryoyu aç</button>${videoLink(i)}</div></article>`).join(''))}
-function community(){show('İki farklı çözüm','<p class="sub">Örnek analizler · '+prompts[current]+'</p>'+ideas[current].map(([h,t,lines],i)=>`<article><h3>${h}</h3>${miniature({...init(current),lines})}<p>${t}</p><button class="wide" onclick="counter(${i})">Karşı hamle çiz</button></article>`).join(''))}
+function community(){if(Number.isInteger(state.lesson)){lessonNo=state.lesson;openLab("akademi");return}show('İki farklı çözüm','<p class="sub">Örnek analizler · '+prompts[current]+'</p>'+ideas[current].map(([h,t,lines],i)=>`<article><h3>${h}</h3>${miniature({...init(current),lines})}<p>${t}</p><button class="wide" onclick="counter(${i})">Karşı hamle çiz</button></article>`).join(''))}
 function counter(i){if(current===3)return choosePress(i);let s=init(current);s.lines=copy(ideas[current][i][2]);switchTo(s,'','Örnek plan · '+ideas[current][i][0])}
 function record(){return {s:copy(state),n:notes.value,by:author,date:new Date().toLocaleString('tr-TR')}}
 function save(){plans.unshift(record());clean=snapshot();try{localStorage.hbfLab=JSON.stringify(plans);say('Planın kaydedildi. Planlarım bölümünden açabilirsin.')}catch{say('Yalnızca bu oturumda saklandı. Kalıcı kopya için planı indir.')}}
 function saved(){
- show('Planlarım',plans.length?plans.map(({s,date},i)=>`<article><small id="by${i}"></small><h3>${scenarios[s.i][3]}</h3>${miniature(s)}<p id="note${i}" style="white-space:pre-wrap"></p><div class="actions"><button onclick="openPlan(${i})">Tahtada aç</button><button onclick="downloadPlan(plans[${i}])">İndir</button><button onclick="removePlan(${i})">Sil</button></div></article>`).join(''):'<article><h3>İlk planını oluştur</h3><p>'+prompts[current]+'</p><button onclick="modal.close();viewPage(true);notes.focus()">Gerekçeni yaz</button></article>');
+ show('Planlarım',plans.length?plans.map(({s,date},i)=>`<article><small id="by${i}"></small><h3>${Number.isInteger(s.lesson)?lessons[s.lesson][0]:scenarios[s.i][3]}</h3>${miniature(s)}<p id="note${i}" style="white-space:pre-wrap"></p><div class="actions"><button onclick="openPlan(${i})">Tahtada aç</button><button onclick="downloadPlan(plans[${i}])">İndir</button><button onclick="removePlan(${i})">Sil</button></div></article>`).join(''):'<article><h3>İlk planını oluştur</h3><p>'+prompts[current]+'</p><button onclick="modal.close();viewPage(true);notes.focus()">Gerekçeni yaz</button></article>');
  plans.forEach((p,i)=>{$('note'+i).textContent=p.n;$('by'+i).textContent=[p.by,p.date,p.s.f].filter(Boolean).join(' · ')})
 }
 function removePlan(i){if(!confirm('Bu kayıtlı plan silinsin mi?'))return;let next=plans.filter((_,j)=>i!==j);try{localStorage.hbfLab=JSON.stringify(next)}catch{alert('Tarayıcı kaydı güncellenemedi.');return}plans=next;modal.close();saved()}
@@ -149,7 +179,7 @@ function downloadPlan(data){
  let html=original.slice(0,headEnd).replace(/<meta name="plan" content="[^"]*">/,'')+'<meta name="plan" content="'+enc+'">'+original.slice(headEnd);
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='HBF-LAB-'+data.s.f+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-function viewPage(edit,scroll=true){
+function viewPage(edit,scroll=true){hideLab();$("homeMore").hidden=edit;$("launch").hidden=edit;
  if(animation)stopPlayback();
  $('homepage').hidden=edit;$('editor').hidden=!edit;
  $('homeNav').className=edit?'':'on';$('editNav').className=edit?'on':'';
@@ -203,7 +233,165 @@ function buildLanding(){
  $('discussion').textContent=pressTask;
  $('choices').innerHTML=ideas[3].map(([name],i)=>`<button onclick="choosePress(${i})"><b>${i?'B':'A'}</b> ${name}</button>`).join('')
 }
+// Each sequence uses the same numbered players and coordinates as the editable board.
+const lessons=[
+['Geriden oyun kurma','Build-up','Rakibin ilk baskı hattını geçmek için kaleciyi pas oyununa kat. 4 numara rakibi üzerine çekince kaleci üzerinden diğer stopere dön.',1,[[1,65,282,226,211],[1,226,211,65,282],[1,65,282,226,355],[1,226,355,275,480]],'Kaleciye geri dönmenin bu örnekteki amacı ne?',['Baskının yönünü değiştirmek','Forveti ofsaytta bırakmak','Topu oyundan çıkarmak'],0,'Kaleci ekstra pas istasyonu olur. Rakip bir tarafa kaydığında uzak stoper boş kalabilir.'],
+['Yarı alan','Half-space','Sahayı boyuna beş koridora ayır. Çizgiyle merkez arasındaki koridorda 8 numaranın hem kanada hem santrfora pas açısı var.',0,[[2,485,157,646,166],[1,384,282,646,166],[1,646,166,696,283]],'8 numara hangi iki bölgenin arasına koşuyor?',['Kale ile penaltı noktası','Merkez ile kanat','İki ceza sahası yayı'],1,'Yarı alan, merkez ile dış koridor arasındaki şerittir. Burada çapraz pas açıları oluşur.'],
+['Dıştan bindirme','Overlap','11 numara içeride top isterken sol bek onun dışından çizgiye koşuyor. Rakip bek artık iki farklı tehdidi izlemek zorunda.',0,[[1,384,282,485,157],[2,661,64,661,135],[2,275,86,726,45],[1,485,157,726,45]],'Genişliği hangi oyuncu sağladı?',['9 numara','6 numara','3 numara'],2,'3 numara dış koridora çıkar. 11 numaranın içe gelmesi bu koşu için alan bırakır.'],
+['İçten bindirme','Underlap','Sağ kanat geniş kalırken sağ bek onun içinden ceza alanına koşuyor. Kanat oyuncusu çizgideki konumuyla rakip beki meşgul ediyor.',0,[[1,384,282,661,500],[2,275,480,699,421],[1,661,500,699,421]],'Bu koşuyu dıştan bindirmeden ayıran nedir?',['Bek kanadın içinden geçer','Bek kaleciye yaklaşır','Kanat oyuncusu oyundan çıkar'],0,'Koşu kanat oyuncusuyla merkez arasından yapılır. Dıştan bindirmede bek çizgi tarafında kalır.'],
+['Üçüncü adam koşusu','Third-man run','6 numara doğrudan ulaşamadığı 11’i, 8 numara üzerinden topla buluşturuyor. İlk pas verilirken kimin harekete geçtiğine bak.',0,[[1,384,282,485,157],[2,661,64,702,142],[1,485,157,702,142]],'Son pası almak üzere koşan üçüncü adam kim?',['8 numara','11 numara','6 numara'],1,'6 pası başlatıyor, 8 bağlantıyı kuruyor, 11 yeni bir pas açısı yaratıyor.'],
+['Ters bek','Inverted full-back','Sol bek oyun kurulurken merkeze yaklaşır. 6 numaranın yanında yeni bir pas istasyonu oluşur ve 11 çizgide kalır.',1,[[2,275,86,375,201],[1,226,211,375,201],[1,375,201,485,157]],'3 numara merkeze gelince hangi rol önem kazanır?',['Kalecinin kanat koşusu','Santrforun kale savunması','Kanat oyuncusunun genişlik vermesi'],2,'Bek merkeze yaklaşınca çizgideki alanı bir başka oyuncu kullanmalı. Burada genişliği 11 veriyor.'],
+['Sahte dokuz','False nine','Santrfor orta sahaya yaklaşıyor. Stoper onu takip ederse arkasında açılabilecek boşluğu sağ kanat hedefliyor.',0,[[2,696,283,527,286],[2,758,282,587,281],[1,384,282,527,286],[2,661,500,733,326],[1,527,286,733,326]],'Stoperin öne çıkması hangi fırsatı yaratıyor?',['Arkasındaki boşluğa çapraz koşu','Kendi ceza sahanda taç','Kaleciye zorunlu geri pas'],0,'9 numaranın geriye gelişi stoperi öne çekebilir. 7 numara açılan derinliği kullanıyor.'],
+['Karşı pres','Gegenpressing','Rakip 6 numara topu kazandı. Topa en yakın iki oyuncu hemen yaklaşırken bir diğeri merkezdeki çıkışı kapatıyor.',0,[[2,485,157,546,128],[2,661,64,623,93],[2,384,282,499,221]],'Karşı presi başlatan an hangisi?',['Korner hazırlığı','Topun kaybedildiği an','Devre arası'],1,'Amaç rakip henüz yerleşmeden topu geri almak veya ilk pasını geciktirmek.'],
+['Pres tuzağı','Pressing trap','Koyu formalılar topu çizgiye yönlendiriyor. Pas sol beke gittiğinde önündeki ve içindeki seçeneklere baskı geliyor.',1,[[1,226,211,275,86],[2,297,190,289,130],[2,548,95,328,73],[2,548,226,378,172]],'Çizgi neden baskı için elverişli?',['Ofsaytı kaldırır','Topu otomatik kazandırır','Top sahibinin çıkış yönlerini sınırlar'],2,'Çizginin dışına pas verilemez. İç koridor kapanınca top sahibinin seçenekleri azalır.'],
+['Hücum emniyeti','Rest defence','Sol bek ileri çıktığında iki stoper ve 6 numara topun gerisinde kalıyor. Hücum sürerken rakibin ilk kontra pasını düşün.',0,[[2,275,86,635,45],[2,384,282,344,243],[1,485,157,635,45]],'Top kaybından önce merkezde kalan 6 numaranın görevi ne?',['Kontra atağın ilk pas yolunu daraltmak','Her koşulda kaleye koşmak','Taç kullanmak'],0,'Hücum emniyeti, top henüz sendeyken olası kayba karşı aldığın yerleşimdir.']
+];
+const extraQ=[
+['Oyun okuma','Sağ kanadında iki oyuncun, rakibin tek beki var. Hangi hareket savunmacıyı seçim yapmaya zorlar?',['İki oyuncunun üst üste gelmesi','Birinin topu tutup diğerinin boş alana koşması','İkisinin de geriye dönmesi'],1,'Koşu iki farklı tehdit yaratır. Bek topu karşılamakla koşucuyu takip etmek arasında kalır.'],
+['Savunma','Rakip çizgiye indi. Topa en uzak bekin omuz kontrolüyle öncelikle kimi araması gerekir?',['Kendi kalecisini','Rakip kaleciyi','Arka direğe sızan rakibi'],2,'Ters taraftaki koşucu topu izleyen savunmacının görüş alanının dışına çıkabilir.'],
+['Taktik','Rakibin tamamı sol kanadına kaymış. Sağ açığın boş. İlk baskıyı atlattığında hangi pas bu avantajı kullanır?',['Ters kanada çapraz pas','Sol çizgiye bir pas daha','Kaleciye yüksek orta'],0,'Hızlı yön değişimi rakip blok yer değiştirmeden boş kanada ulaşır.'],
+['Oyuncu rolleri','Rakibin iki stoperini meşgul ederek orta sahaya alan açan santrfor ne sağlıyor?',['Adam paylaşımını kaldırıyor','Derinlik veriyor','Savunma hattını öne taşıyor'],1,'İleri hatta kalan santrfor stoperlerin rahatça orta sahaya çıkmasını zorlaştırır.'],
+['Futbol tarihi','Türkiye 2002 Dünya Kupası’nı kaçıncı bitirdi?',['İkinci','Dördüncü','Üçüncü'],2,'Türkiye üçüncülük maçında Güney Kore’yi 3-2 yendi.'],
+['Teknik direktörler','2000 yılında UEFA Kupası’nı kazanan Galatasaray’ın teknik direktörü kimdi?',['Fatih Terim','Mircea Lucescu','Şenol Güneş'],0,'Galatasaray, Fatih Terim yönetiminde finalde Arsenal’i penaltılarla geçti.'],
+['Oyun okuma','8 numaran pası almadan önce arkasına bakıyor. Hangi bilgi kararını doğrudan etkiler?',['Tribünün doluluğu','Baskının geldiği yön','Rakip kalecinin forma rengi'],1,'Omuz kontrolü, ilk dokunuşu baskıdan uzak tarafa yapabilmek için zaman kazandırır.'],
+['Savunma','Orta saha öne bastı ama savunma geride kaldı. Rakip 10 numaranın yararlanacağı boşluk nerede?',['Taç çizgisinin dışında','Kalecinin arkasında','İki hat arasında'],2,'Hatlar arası mesafe arttığında oyun kurucu bu bölgede dönmek için zaman bulabilir.'],
+['Teknik direktörler','Türkiye’yi 2002 Dünya Kupası’nda yöneten teknik direktör kimdi?',['Şenol Güneş','Mustafa Denizli','Jupp Derwall'],0,'Şenol Güneş’in takımı yarı finalde Brezilya ile karşılaştı.'],
+['Taktik','4-4-2’de iki forvet rakibin iki stoperine bastı. Oyun kuran takım hangi oyuncuyu kullanarak ilk hatta 3’e 2 kurabilir?',['Rakip beki','Kalecisini','Rakip santrforu'],1,'İki stoper ve kaleci birlikte üç pas noktası oluşturur.']
+];
+const bank=lessons.map(([name,en,d,s,m,...q])=>['Taktik',...q]).concat(extraQ);
+const modes=['akademi','futbol-iq','icerik-lab'];
+let progress={done:[],history:[],drafts:[]},lessonNo=0,quiz=null,area='',practiceSession=false;
+try{Object.assign(progress,JSON.parse(localStorage.hbfPractice||'{}'))}catch{}
+function persistLab(){
+ try{localStorage.hbfPractice=JSON.stringify(progress)}catch{say('Tarayıcı depolaması kapalı. Değişiklikler yalnızca bu oturumda kalacak.')}
+}
+function labRoute(key){
+ if(animation)stopPlayback();
+ area=key;$('homeMore').hidden=!!key;$('launch').hidden=false;
+ $('studio').hidden=!key;
+ $('homepage').hidden=!!key;
+ $('editor').hidden=true;
+ $('homeNav').className=key?'':'on';$('editNav').className='';
+ modes.forEach((m,i)=>$('entry'+i).className=m===key?'selected':'');
+ if(key==='akademi')academy(lessonNo);
+ if(key==='futbol-iq')quiz?quizPage():iqHome();
+ if(key==='icerik-lab')ideaHome();
+ window.scrollTo(0,0)
+}
+function openLab(key){
+ if(typeof location!=='undefined'&&location.hash!=='#'+key)history.pushState(null,'','#'+key);
+ labRoute(key)
+}
+function hideLab(){
+ if(!area)return;modes.forEach((m,i)=>$('entry'+i).className='');
+ area='';$('studio').hidden=true;
+ if(typeof location!=='undefined')history.replaceState(null,'',location.href.split('#')[0])
+}
+function lessonPlan(i){
+ const l=lessons[i],s=init(l[3]);s.lesson=i;s.lines=copy(l[4]);
+ const first=s.lines.find(a=>a[0]===1);
+ s.p[22]=first?[first[1]+24,first[2]+19]:[608,136];return s
+}
+function lessonToBoard(i){switchTo(lessonPlan(i),'','HBF Akademi · '+lessons[i][0])}
+function lessonInfo(){
+ const i=state.lesson;if(!Number.isInteger(i))return;
+ $('tag').lastChild.textContent='HBF AKADEMİ';
+ $('question').textContent=lessons[i][0];$('task').textContent=lessons[i][2];
+}
+function optionsHtml(arr,handler){
+ return arr.map((v,i)=>'<button class="answer" id="opt'+i+'" onclick="'+handler+'('+i+')"><span>'+String.fromCharCode(65+i)+'</span>'+v+'</button>').join('')
+}
+function feedback(ans,correct,why){
+ for(let i=0;i<3;i++){
+  let btn=$('opt'+i);btn.disabled=true;
+  if(i===correct)btn.className='answer rightAns';else if(i===ans)btn.className='answer wrongAns';
+ }
+ $('explain').innerHTML='<div class="feedback" role="status"><b>'+(ans===correct?'Doğru!':'Doğru cevap '+String.fromCharCode(65+correct)+'.')+'</b> '+why+'</div>'
+}
+function academy(i){
+ if(animation)stopPlayback();lessonNo=i;let l=lessons[i];
+ $('studio').innerHTML=`<h1>HBF Akademi<em>.</em></h1><p>Bir pozisyon izle, kararını ver ve aynı oyunu tahtada yeniden kur.</p>
+ <div class="studioGrid"><div class="card pad">
+ <div class="tag">DERS ${i+1} / 10 · ${l[1]}</div><h2>${l[0]}</h2><p>${l[2]}</p>
+ <svg class="mini" viewBox="0 0 900 565" aria-label="${l[0]} taktik örneği">${uniqueSvg(field,'classroom')}<g id="demoPieces">${draw(lessonPlan(i))}</g></svg>
+ <div class="actions"><button class="primary" id="demoPlay" onclick="playMoves(true)">▶ Örneği oynat</button><button onclick="lessonToBoard(${i})">Tahtada dene</button></div>
+ <div class="questionBox"><h3>${l[5]}</h3>${optionsHtml(l[6],'checkLesson')}<div id="explain"></div><div id="advance"></div></div></div>
+ <div class="card"><div class="pad" style="padding-bottom:0"><div class="row"><h3>Dersler</h3><em id="completed" class="end">${progress.done.length} / 10</em></div><div class="bar"><div id="classBar" style="width:${progress.done.length*10}%"></div></div></div><div class="studyMenu">${lessons.map((v,j)=>`<button aria-pressed="${j===i}" onclick="academy(${j});window.scrollTo(0,0)"><span>${String(j+1).padStart(2,'0')}</span>${v[0]}<em id="tick${j}">${progress.done.includes(j)?'✓':''}</em></button>`).join('')}</div></div></div>`
+}
+function checkLesson(n){
+ let l=lessons[lessonNo];feedback(n,l[7],l[8]);
+ if(n===l[7]&&!progress.done.includes(lessonNo)){progress.done.push(lessonNo);persistLab();$('tick'+lessonNo).textContent='✓';$('completed').textContent=progress.done.length+' / 10';$('classBar').style.width=progress.done.length*10+'%'}
+ $('advance').innerHTML='<div class="actions">'+(n!==l[7]?'<button onclick="academy(lessonNo)">Tekrar dene</button>':'')+(lessonNo<9?'<button class="primary" onclick="academy(lessonNo+1);window.scrollTo(0,0)">Sonraki ders</button>':'<button class="primary" onclick="openLab(\'futbol-iq\')">Futbol IQ</button>')+'</div>';
+ $('advance').scrollIntoView({block:'nearest'})
+}
+function iqHome(){
+ quiz=null;
+ $('studio').innerHTML=`<h1>Futbol IQ<em>.</em></h1><p>Oyun okuma, taktik, oyuncu rolleri ve futbol tarihi. Her cevabın ardından nedenini gör.</p><div class="studioGrid"><div class="card pad"><div class="tag">TEST SEÇ</div>
+ ${['Günün beşlisi','Haftalık test','Serbest antrenman'].map((t,i)=>`<article><h3>${t}</h3><p>${['Her gün yenilenen 5 soru','Her pazartesi yenilenen 10 soru','Her turda rastgele 5 soru'][i]}</p><button class="${i?'':'primary'}" onclick="startIQ(${i})">${t} · Başla</button></article>`).join('')}</div>
+ <div class="card pad"><div class="tag">KİŞİSEL REKOR</div><div class="number">${progress.history.length?Math.max(...progress.history.map(t=>t.score))+' / 100':'—'}</div><h2>Son sonuçların</h2>${progress.history.slice(0,5).map(t=>`<div class="scoreentry"><span>${t.label} · ${t.date}</span><em>${t.score} / 100</em></div>`).join('')||'<p>İlk testini bitirdiğinde sonucun burada görünecek.</p>'}<small class="note">Puan yalnızca bu testteki doğru cevap oranını gösterir.</small></div></div>`
+}
+function startIQ(type){
+ let day=Math.floor((Date.now()+10800000)/86400000),seed=type===2?Math.floor(Math.random()*1e8):type===1?Math.floor((day+3)/7):day;
+ let pool=bank.map((_,i)=>i);
+ for(let i=pool.length-1;i>0;i--){seed=(1664525*seed+1013904223)>>>0;let j=Math.floor(seed/4294967296*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ quiz={type,ids:pool.slice(0,type===1?10:5),index:0,picks:[],label:['Günlük','Haftalık','Serbest'][type]};quizPage();window.scrollTo(0,0)
+}
+function quizPage(){
+ let {ids,index,picks,label}=quiz,q=bank[ids[index]],answered=picks.length>index;
+ $('studio').innerHTML=`<h1>Futbol IQ<em>.</em></h1><div class="studioGrid"><div class="card pad"><div class="tag">${q[0]} · Soru ${index+1} / ${ids.length}</div><div class="bar"><div style="width:${100*picks.length/ids.length}%"></div></div><h2>${q[1]}</h2>${optionsHtml(q[2],'pickIQ')}<div id="explain"></div>${answered?'<button class="primary wide" onclick="nextIQ()">'+(index===ids.length-1?'Sonucu gör':'Sonraki soru')+'</button>':''}</div>
+ <div class="card pad"><div class="tag">${label} · DOĞRU SAYISI</div><div class="number">${picks.filter((n,i)=>bank[ids[i]][3]===n).length} / ${ids.length}</div><button onclick="if(confirm('Bu turdan çıkılsın mı?'))iqHome()">Testten çık</button></div></div>`;
+ if(answered)feedback(picks[index],q[3],q[4])
+}
+function pickIQ(i){if(quiz.picks.length!==quiz.index)return;quiz.picks.push(i);quizPage()}
+function nextIQ(){
+ if(++quiz.index<quiz.ids.length){quizPage();return}
+ const {type,label,ids,picks}=quiz,wrong=ids.filter((id,j)=>bank[id][3]!==picks[j]),score=100-100*wrong.length/ids.length;
+ progress.history.unshift({score,label,date:new Date().toLocaleDateString('tr-TR')});progress.history.length=Math.min(progress.history.length,30);persistLab();quiz=null;
+ $('studio').innerHTML=`<div class="card pad"><div class="tag">FUTBOL IQ · ${label}</div><div class="number">${score} / 100</div><h2>${ids.length-wrong.length} doğru, ${wrong.length} yanlış</h2>
+ <div class="heroBtns"><button class="primary" onclick="startIQ(${type})">Yeniden çöz</button><button onclick="iqHome()">Tüm testler</button></div>
+ ${wrong.map(id=>`<article><h3>${bank[id][1]}</h3><p><em>${bank[id][2][bank[id][3]]}</em> · ${bank[id][4]}</p>${id<10?'<button onclick="lessonNo='+id+';openLab(\'akademi\')">İlgili dersi aç</button>':''}</article>`).join('')}</div>`;window.scrollTo(0,0)
+}
+const topics=['Galatasaray’ın ön alan baskısını kim, nasıl kırabilir?','TOY · Golü hazırlayan görünmez koşular','Bir 6 numarayı iyi yapan üç karar'];
+const issueBase='https://github.com/hbflab/hbflab.github.io/issues';
+const safeText=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function ideaHome(){
+ $('studio').innerHTML=`<h1>İçerik Laboratuvarı<em>.</em></h1><p>Bir sonraki videoda hangi sorunun peşine düşelim?</p><div class="studioGrid"><div class="card pad">
+ <div class="tag">VİDEO FİKRİ</div><h2>Kendi önerini hazırla</h2>
+ <label for="kind">İçerik türü</label><select id="kind" onchange="ideaChange()"><option>Maç analizi</option><option>TOY</option><option>Oyuncu analizi</option><option>HBF’ye soru</option><option>Karşı görüş</option></select>
+ <label for="subject">Başlık</label><input id="subject" maxlength="85" placeholder="Örneğin, 9 numara topa dokunmadan neyi değiştirdi?" oninput="ideaChange()">
+ <label for="detailIdea">Soru veya gerekçe</label><textarea id="detailIdea" maxlength="450" placeholder="Maçı ve dakikayı ekle. Hangi hareketi fark ettin? Ne tartışılsın?" oninput="ideaChange()"></textarea>
+ <div class="actions"><button class="primary" onclick="saveDraft()">Taslağı kaydet</button><button onclick="copyIdea()">Metni kopyala</button></div>
+ <div class="preview" id="proposal" hidden></div><div class="row"><a id="publishIdea" hidden target="_blank" rel="noopener noreferrer">GitHub’da öneri formunu aç</a></div>
+ <small class="note">Taslak bu cihazda kalır. GitHub hesabınla formu gönderirsen önerin proje sayfasında herkese açık olur. HBF ekibine otomatik iletilmez.</small></div>
+ <div><div class="card pad"><div class="tag">KONU SEÇİMİ</div><h2>Hangisini izlerdin?</h2>
+ ${topics.map((v,i)=>`<button class="answer" id="vote${i}" aria-pressed="${progress.vote===i}" onclick="voteTopic(${i})"><span>${String.fromCharCode(65+i)}</span>${v}</button>`).join('')}
+ <small class="note" id="voteInfo">Tercihin bu tarayıcıda saklanır.</small>
+ <button class="wide" id="useTopic" onclick="suggestTopic()" hidden>Bu konuyla taslak oluştur</button></div><article><h3>Taslaklarım</h3><div id="draftList"></div></article><article><a href="${issueBase}" target="_blank" rel="noopener noreferrer">GitHub’daki önerileri incele</a><small class="note">İlgini çeken önerilere GitHub üzerinden 👍 ile oy verebilirsin.</small></article></div></div>`;
+ fillDraft(progress.working||{});drawDrafts();voteUI()
+}
+function readDraft(){return {k:$('kind').selectedIndex,h:$('subject').value,t:$('detailIdea').value}}
+function fillDraft(d){$('kind').selectedIndex=d.k||0;$('subject').value=d.h||'';$('detailIdea').value=d.t||'';ideaChange()}
+function ideaChange(){
+ const d=readDraft();progress.working=d;persistLab();
+ let label=$('kind').options[d.k].text,subject=d.h.trim(),body=d.t.trim();
+ $('proposal').hidden=!(subject||body);
+ $('proposal').textContent=label+' · '+subject+'\n\n'+body;
+ $('publishIdea').hidden=!(subject&&body);
+ if(subject&&body)$('publishIdea').href=issueBase+'/new?title='+encodeURIComponent('['+label+'] '+subject)+'&body='+encodeURIComponent(body)
+}
+function validDraft(){for(const id of ['subject','detailIdea'])if(!$(id).value.trim()){say('Başlık ve gerekçeyi doldur.');$(id).focus();return false}return true}
+function saveDraft(){if(!validDraft())return;let d=readDraft();progress.drafts=[d,...progress.drafts.filter(x=>x.h!==d.h||x.t!==d.t||x.k!==d.k)];persistLab();drawDrafts();say('Taslak listeye eklendi.')}
+async function copyIdea(){if(!validDraft())return;try{await navigator.clipboard.writeText($('proposal').textContent);say('Öneri kopyalandı.')}catch{let sel=window.getSelection();sel.selectAllChildren($('proposal'));say('Metin seçildi. Kopyala komutunu kullanabilirsin.')}}
+function drawDrafts(){$('draftList').innerHTML=progress.drafts.map((d,i)=>`<article><p>${safeText(d.h)}</p><div class="actions"><button onclick="restoreDraft(${i})">Aç</button><button onclick="if(confirm('Bu taslak silinsin mi?')){progress.drafts.splice(${i},1);persistLab();drawDrafts()}">Sil</button></div></article>`).join('')||'<small class="note">Kaydettiğin fikirler burada görünecek.</small>'}
+function restoreDraft(i){if(canReplace()){fillDraft(progress.drafts[i]);$('subject').focus()}}
+function canReplace(){let d=readDraft();return !(d.h||d.t)||progress.drafts.some(x=>x.h===d.h&&x.t===d.t&&x.k===d.k)||confirm('Kaydetmediğin metin değiştirilsin mi?')}
+function voteUI(){if(Number.isInteger(progress.vote)){$('voteInfo').textContent='Tercihin bu cihazda kayıtlı. Başka bir konu seçerek değiştirebilirsin.';$('useTopic').hidden=false}}
+function voteTopic(i){progress.vote=i;persistLab();topics.forEach((t,k)=>$('vote'+k).setAttribute('aria-pressed',String(i===k)));voteUI()}
+function suggestTopic(){if(canReplace()){fillDraft({h:topics[progress.vote],k:progress.vote});$('detailIdea').focus()}}
+function readLabRoute(){let k=location.hash.slice(1);if(modes.includes(k))labRoute(k);else if(area)labRoute('')}
+if(typeof location!=='undefined'){window.addEventListener('hashchange',readLabRoute);if(!sourceData)readLabRoute()}
+
 buildLanding();
 initials();
-if(sourceData){let p=JSON.parse(decodeURIComponent(atob(sourceData)));credit='Paylaşılan plan · '+p.by;load(p.s,p.n);viewPage(true,false)}else load(init(week))
+if(sourceData){$('homeMore').hidden=true;$('launch').hidden=true;let p=JSON.parse(decodeURIComponent(atob(sourceData)));credit='Paylaşılan plan · '+p.by;load(p.s,p.n);viewPage(true,false)}else load(init(week))
 </script></body></html>
